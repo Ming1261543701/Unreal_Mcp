@@ -253,7 +253,7 @@ export async function handleSystemTools(action: string, args: HandlerArgs, tools
       }
 
       try {
-        const res = await executeAutomationRequest(tools, 'manage_widget_authoring', {
+        const res = await executeAutomationRequest(tools, 'manage_ui', {
           action: 'add_widget_child',
           widgetPath,
           childClass: childClass,
@@ -405,7 +405,8 @@ export async function handleSystemTools(action: string, args: HandlerArgs, tools
       }
 
       try {
-        const res = await executeAutomationRequest(tools, 'play_sound_2d', {
+        const res = await executeAutomationRequest(tools, 'manage_audio', {
+          action: 'play_sound_2d',
           soundPath,
           volume: volume ?? 1.0,
           pitch: pitch ?? 1.0
@@ -418,7 +419,8 @@ export async function handleSystemTools(action: string, args: HandlerArgs, tools
             // Attempt fallback to a known engine sound
             const fallbackPath = '/Engine/EditorSounds/Notifications/CompileSuccess_Cue';
             if (soundPath !== fallbackPath) {
-              const fallbackRes = await executeAutomationRequest(tools, 'play_sound_2d', {
+              const fallbackRes = await executeAutomationRequest(tools, 'manage_audio', {
+                action: 'play_sound_2d',
                 soundPath: fallbackPath,
                 volume: volume ?? 1.0,
                 pitch: pitch ?? 1.0
@@ -485,7 +487,8 @@ export async function handleSystemTools(action: string, args: HandlerArgs, tools
         if (isMissingAsset) {
           const fallbackSound = '/Engine/EditorSounds/Notifications/CompileSuccess_Cue';
           try {
-            const fallbackRes = await executeAutomationRequest(tools, 'play_sound_2d', {
+            const fallbackRes = await executeAutomationRequest(tools, 'manage_audio', {
+              action: 'play_sound_2d',
               soundPath: fallbackSound,
               volume: volume ?? 1.0,
               pitch: pitch ?? 1.0
