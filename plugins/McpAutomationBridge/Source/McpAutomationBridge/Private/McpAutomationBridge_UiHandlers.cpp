@@ -79,12 +79,14 @@
 #include "UnrealClient.h"
 
 // Widget Factory (version-dependent header location)
-#if __has_include("Factories/WidgetBlueprintFactory.h")
-#include "Factories/WidgetBlueprintFactory.h"
+#include "WidgetBlueprintFactory.h"
 #define MCP_HAS_WIDGET_FACTORY 1
-#else
-#define MCP_HAS_WIDGET_FACTORY 0
-#endif
+// #if __has_include("Factories/WidgetBlueprintFactory.h")
+// #include "Factories/WidgetBlueprintFactory.h"
+// #define MCP_HAS_WIDGET_FACTORY 1
+// #else
+// #define MCP_HAS_WIDGET_FACTORY 0
+// #endif
 
 #endif // WITH_EDITOR
 
@@ -275,10 +277,21 @@ bool UMcpAutomationBridgeSubsystem::HandleUiAction(
             FString ParentName;
             Payload->TryGetStringField(TEXT("parentName"), ParentName);
 
+            FString ChildName;
+            Payload->TryGetStringField(TEXT("name"), ChildName);
+
             WidgetBP->Modify();
 
-            UWidget *NewWidget =
-                WidgetBP->WidgetTree->ConstructWidget<UWidget>(WidgetClass);
+            FName WidgetFName = NAME_None;
+            if (!ChildName.IsEmpty())
+            {
+              WidgetFName = MakeUniqueObjectName(
+                  WidgetBP->WidgetTree, WidgetClass, FName(*ChildName));
+            }
+
+            UWidget *NewWidget = WidgetFName != NAME_None
+                ? WidgetBP->WidgetTree->ConstructWidget<UWidget>(WidgetClass, WidgetFName)
+                : WidgetBP->WidgetTree->ConstructWidget<UWidget>(WidgetClass);
 
             bool bAdded = false;
             bool bIsRoot = false;

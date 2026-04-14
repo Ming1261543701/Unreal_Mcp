@@ -242,6 +242,9 @@ export async function handleSystemTools(action: string, args: HandlerArgs, tools
       const widgetPath = typeof argsTyped.widgetPath === 'string' ? argsTyped.widgetPath.trim() : '';
       const childClass = typeof argsTyped.childClass === 'string' ? argsTyped.childClass.trim() : '';
       const parentName = typeof argsTyped.parentName === 'string' ? argsTyped.parentName.trim() : undefined;
+      const childName = typeof (argsTyped as Record<string, unknown>).name === 'string'
+        ? ((argsTyped as Record<string, unknown>).name as string).trim()
+        : undefined;
 
       if (!widgetPath || !childClass) {
         return {
@@ -257,7 +260,8 @@ export async function handleSystemTools(action: string, args: HandlerArgs, tools
           action: 'add_widget_child',
           widgetPath,
           childClass: childClass,
-          parentName: parentName
+          parentName: parentName,
+          name: childName
         }) as Record<string, unknown>;
         return cleanObject({
           ...res,

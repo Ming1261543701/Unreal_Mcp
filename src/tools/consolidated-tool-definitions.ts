@@ -750,6 +750,7 @@ export const consolidatedToolDefinitions: ToolDefinition[] = [
         widgetPath: commonSchemas.widgetPath,
         childClass: commonSchemas.stringProp,
         parentName: commonSchemas.stringProp,
+        name: { type: 'string', description: 'Optional name for the newly created child widget. If omitted, the engine auto-generates a unique name.' },
         section: commonSchemas.stringProp,
         key: commonSchemas.stringProp,
         value: commonSchemas.stringProp,
