@@ -250,9 +250,8 @@ bool UMcpAutomationBridgeSubsystem::HandleUiAction(
           Resp->SetStringField(TEXT("error"), Message);
         } else {
           UClass *WidgetClass =
-              UEditorAssetLibrary::FindAssetData(ChildClassPath)
-                      .GetAsset()
-                      .IsValid()
+              IsValid(UEditorAssetLibrary::FindAssetData(ChildClassPath)
+                      .GetAsset())
                   ? LoadClass<UObject>(nullptr, *ChildClassPath)
                   : FindObject<UClass>(nullptr, *ChildClassPath);
 
